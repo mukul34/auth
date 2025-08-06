@@ -22,55 +22,68 @@ This project supports user registration, login, and JWT-based authentication.
 ### Installation
 
 1. **Clone the repository:**
+
+   ```sh
    git clone <your-repo-url>
    cd auth
+   ```
 
 2. **Install dependencies:**
+
+   ```sh
    npm install
+   ```
 
 3. **Set up environment variables:**
 
    Create a `.env` file in the root directory with the following:
+
+   ```
    MONGODB_URI=<your-mongodb-uri>
    JWT_SECRET=<your-secret-key>
    PORT=5000
+   ```
 
 4. **Start the server:**
+   ```sh
    npm start
+   ```
 
 ## API Endpoints
 
 ### Register
 
 - **POST** `/api/auth/register`
-- **Body:**  
+- **Body:**
+  ```json
   {
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "yourpassword",
-  "role": "user"
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "yourpassword",
+    "role": "user"
   }
-
   ```
-
-  ```
-
 - **Response:**  
-  `200 OK`  
+  `200 OK`
+  ```json
   { "message": "User registered successfully" }
+  ```
 
 ### Login
 
 - **POST** `/api/auth/login`
-- **Body:**  
+- **Body:**
+  ```json
   {
-  "email": "john@example.com",
-  "password": "yourpassword"
+    "email": "john@example.com",
+    "password": "yourpassword"
   }
-
+  ```
 - **Response:**  
-  `200 OK`  
+  `200 OK`
+  ```json
   { "message": "Login successful", "token": "<jwt-token>" }
+  ```
 
 ### Protected Route Example
 
