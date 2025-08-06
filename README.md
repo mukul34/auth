@@ -50,9 +50,11 @@ This project supports user registration, login, and JWT-based authentication.
   "password": "yourpassword",
   "role": "user"
   }
+
   ```
 
   ```
+
 - **Response:**  
   `200 OK`  
   { "message": "User registered successfully" }
