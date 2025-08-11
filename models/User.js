@@ -1,5 +1,5 @@
-import mongoose from 'mongoose';
-import bcrypt from 'bcryptjs';
+import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
 
 const userSchema = new mongoose.Schema({
   name: String,
@@ -7,17 +7,17 @@ const userSchema = new mongoose.Schema({
   password: String,
   role: {
     type: String,
-    enum: ['Admin', 'Legal', 'PM', 'Sales'],
-    default: 'Sales',
+    enum: ["Admin", "Legal", "PM", "Sales", "User"],
+    default: "User",
   },
 });
 
-userSchema.pre('save', async function () {
-  if (this.isModified('password')) {
+userSchema.pre("save", async function () {
+  if (this.isModified("password")) {
     this.password = await bcrypt.hash(this.password, 10);
   }
 });
 
-const User = mongoose.model('User', userSchema);
+const User = mongoose.model("User", userSchema);
 
 export default User;

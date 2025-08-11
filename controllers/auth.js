@@ -16,8 +16,8 @@ const generateToken = (user) =>
 export const register = async (req, res) => {
   infoLogger("AuthController", "register", req.body, "Registering user");
   try {
-    const { name, email, password, role } = req.body;
-    const user = await User.create({ name, email, password, role });
+    const { name, email, password } = req.body;
+    const user = await User.create({ name, email, password });
     devLogger("AuthController", "register", user, "User created successfully");
     return successResponse(res, "User registered successfully");
   } catch (err) {

@@ -48,3 +48,17 @@ export const getAllUsers = async (req, res) => {
     });
   }
 };
+
+export const updateRole = async (req, res) => {
+  try {
+    infoLogger("UserController", "updateRole", req.body, "Updating user role");
+    const { userId, newRole } = req.body;
+    await User.findByIdAndUpdate({ _id: userId }, { role: newRole });
+
+    return successResponse(res, "User role updated successfully");
+  } catch (error) {
+    return internalServer(res, "Error in updating role", {
+      error: error.message,
+    });
+  }
+};
